@@ -88,6 +88,8 @@ brew "terraform"
 brew "tig"
 # Define your dev environment as code. For microservice apps on Kubernetes
 brew "tilt"
+# Parser generator tool
+brew "tree-sitter-cli"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Yet Another Dotfiles Manager

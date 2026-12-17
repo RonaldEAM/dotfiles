@@ -35,7 +35,7 @@ local checks = {
     'no_bad_messages',
     function()
       local msgs = vim.api.nvim_exec2('messages', { output = true }).output
-      for _, bad in ipairs { 'deprecated', 'Error', 'E5108' } do
+      for _, bad in ipairs { 'deprecated', 'Error', 'E5108', 'warning' } do
         if msgs:find(bad, 1, true) then
           return 'messages contain "' .. bad .. '": ' .. msgs:gsub('\n', ' | ')
         end
