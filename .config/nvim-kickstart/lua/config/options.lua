@@ -32,7 +32,14 @@ opt.undofile = true
 opt.swapfile = false
 opt.backup = false
 
--- Show diagnostics inline
-vim.diagnostic.config { virtual_text = true }
+-- Show diagnostics inline; ]d / [d also open the full message in a float
+vim.diagnostic.config {
+  virtual_text = true,
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+    end,
+  },
+}
 
 -- vim: ts=2 sts=2 sw=2 et

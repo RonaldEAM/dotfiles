@@ -17,6 +17,10 @@ return {
     },
     opts = {
       notify_on_error = false,
+      formatters = {
+        -- Only use biome where the project is configured for it; otherwise prettierd
+        biome = { require_cwd = true },
+      },
       format_on_save = function(bufnr)
         -- C/C++ have no single standard style: don't fall back to the LSP formatter
         local disable_lsp_fallback = { c = true, cpp = true }

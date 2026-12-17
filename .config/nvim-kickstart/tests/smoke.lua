@@ -9,7 +9,7 @@ vim.api.nvim_exec_autocmds('UIEnter', {})
 local buf = vim.api.nvim_get_current_buf()
 local ft = vim.bo[buf].filetype
 local expected_server = ({ typescript = 'vtsls', lua = 'lua_ls', python = 'pyright' })[ft]
-local ts_filetypes = { typescript = true, lua = true, python = true }
+local ts_filetypes = { typescript = true, lua = true, python = true, go = true }
 
 local function attached(name)
   return #vim.lsp.get_clients { bufnr = buf, name = name } > 0
@@ -20,6 +20,11 @@ if expected_server then
     return attached(expected_server)
   end, 200)
   vim.wait(500)
+elseif ft == 'go' then
+  -- go is not in the pre-installed parser list: it must be auto-installed on open
+  vim.wait(120000, function()
+    return vim.treesitter.highlighter.active[buf] ~= nil
+  end, 500)
 else
   vim.wait(2000)
 end
@@ -97,6 +102,31 @@ local checks = {
     'ui_select',
     function()
       return vim.ui.select == Snacks.picker.select or 'vim.ui.select is not Snacks.picker.select'
+    end,
+  },
+  {
+    'formatter_prettier_project',
+    function()
+      -- A project with only a .prettierrc must format with prettierd, not biome
+      local dir = vim.fn.tempname()
+      vim.fn.mkdir(dir, 'p')
+      vim.fn.writefile({ '{}' }, dir .. '/.prettierrc')
+      local b = vim.fn.bufadd(dir .. '/x.ts')
+      vim.fn.bufload(b)
+      vim.bo[b].filetype = 'typescript'
+      local names = vim.tbl_map(function(f)
+        return f.name
+      end, require('conform').list_formatters_to_run(b))
+      vim.api.nvim_buf_delete(b, { force = true })
+      vim.fn.delete(dir, 'rf')
+      return names[1] == 'prettierd' or ('formatters: ' .. table.concat(names, ','))
+    end,
+  },
+  {
+    'diagnostic_jump_float',
+    function()
+      local jump = vim.diagnostic.config().jump
+      return (jump and type(jump.on_jump) == 'function') or 'no jump.on_jump: ]d/[d will not open the float'
     end,
   },
   {
