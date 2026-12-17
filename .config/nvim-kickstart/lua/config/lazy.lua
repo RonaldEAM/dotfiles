@@ -10,11 +10,6 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   { import = 'plugins' },
-  -- TEMP (modernization in progress): old specs not yet replaced
-  require 'kickstart.plugins.lspconfig',
-  require 'kickstart.plugins.cmp',
-  require 'kickstart.plugins.treesitter',
-  require 'custom.plugins.supermaven',
 }, {
   ui = { icons = {} }, -- Nerd Font icons
   change_detection = { notify = false },
