@@ -13,9 +13,7 @@ require('lazy').setup({
   -- TEMP (modernization in progress): old specs not yet replaced
   require 'kickstart.plugins.lspconfig',
   require 'kickstart.plugins.cmp',
-  require 'kickstart.plugins.telescope',
   require 'kickstart.plugins.treesitter',
-  require 'custom.plugins.snacks',
   require 'custom.plugins.supermaven',
 }, {
   ui = { icons = {} }, -- Nerd Font icons
