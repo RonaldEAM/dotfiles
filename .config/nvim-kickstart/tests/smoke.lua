@@ -3,6 +3,9 @@
 --   NVIM_APPNAME=nvim-kickstart nvim --headless "+luafile ../smoke.lua" sample.ts
 -- Exits 0 when every check passes; prints "FAIL: <check>: <reason>" and exits 1 otherwise.
 
+-- Headless runs have no UI; plugins that set up on UIEnter (snacks) need it fired.
+vim.api.nvim_exec_autocmds('UIEnter', {})
+
 local buf = vim.api.nvim_get_current_buf()
 local ft = vim.bo[buf].filetype
 local expected_server = ({ typescript = 'vtsls', lua = 'lua_ls', python = 'pyright' })[ft]
@@ -88,6 +91,12 @@ local checks = {
     function()
       local ok = pcall(require, 'snacks')
       return (ok and Snacks.config.picker and Snacks.config.picker.enabled == true) or 'snacks.picker not enabled'
+    end,
+  },
+  {
+    'ui_select',
+    function()
+      return vim.ui.select == Snacks.picker.select or 'vim.ui.select is not Snacks.picker.select'
     end,
   },
   {

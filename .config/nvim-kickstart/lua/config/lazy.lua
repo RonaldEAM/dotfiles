@@ -13,6 +13,7 @@ require('lazy').setup({
 }, {
   ui = { icons = {} }, -- Nerd Font icons
   change_detection = { notify = false },
+  rocks = { enabled = false }, -- no plugin here needs luarocks
 })
 
 -- vim: ts=2 sts=2 sw=2 et
