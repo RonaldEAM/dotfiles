@@ -1,0 +1,16 @@
+[gpg]
+	format = ssh
+[user]
+	name = Ronald Arias
+	email = ronaldeam.2995@gmail.com
+[push]
+	autoSetupRemote = true
+[merge]
+	tool = diffconflicts
+[mergetool "diffconflicts"]
+	cmd = nvim -c DiffConflicts \"$MERGED\" \"$BASE\" \"$LOCAL\" \"$REMOTE\"
+	trustExitCode = true
+[mergetool]
+	keepBackup = false
+[init]
+	defaultBranch = main

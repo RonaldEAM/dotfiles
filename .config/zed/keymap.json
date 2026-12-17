@@ -1,0 +1,69 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+	{
+		"context": "VimControl && !menu",
+		"bindings": {
+			"-": "project_panel::ToggleFocus",
+			"space s f": "file_finder::Toggle",
+			"space s g": "pane::DeploySearch",
+			"ctrl-^": "tab_switcher::Toggle",
+			"ctrl-t": "pane::GoBack",
+			"g r": "editor::FindAllReferences",
+			"space n t": "workspace::NewTerminal",
+			"space c a": "editor::ToggleCodeActions",
+			"space g s": "git::Diff",
+			"space m t": "tab_switcher::ToggleAll"
+		}
+	},
+	{
+		"context": "vim_mode == normal",
+		"bindings": {
+			"space h r": "git::Restore",
+			"space h s": "git::ToggleStaged",
+			"space h p": "editor::ToggleSelectedDiffHunks",
+			"] h": "editor::GoToHunk",
+			"[ h": "editor::GoToPreviousHunk"
+		}
+	},
+	{
+		"context": "ProjectPanel && not_editing",
+		"bindings": {
+			"-": "project_panel::SelectParent",
+			"a": "project_panel::NewFile"
+		}
+	},
+	{
+		"context": "Workspace",
+		"bindings": {}
+	},
+	{
+		"context": "Editor",
+		"bindings": {
+			// "j k": ["workspace::SendKeystrokes", "escape"]
+		}
+	},
+	{
+		"context": "Editor && vim_mode == normal && vim_operator == none && !VimWaiting",
+		"bindings": {
+			"space m 1": ["workspace::SendKeystrokes", "m shift-1"],
+			"space m 2": ["workspace::SendKeystrokes", "m shift-2"],
+			"space m 3": ["workspace::SendKeystrokes", "m shift-3"],
+			"space m 4": ["workspace::SendKeystrokes", "m shift-4"]
+		}
+	},
+	{
+		"context": "Editor && vim_mode == normal",
+		"bindings": {
+			"ctrl-1": ["workspace::SendKeystrokes", "` shift-1"],
+			"ctrl-2": ["workspace::SendKeystrokes", "` shift-2"],
+			"ctrl-3": ["workspace::SendKeystrokes", "` shift-3"],
+			"ctrl-4": ["workspace::SendKeystrokes", "` shift-4"]
+		}
+	}
+]
